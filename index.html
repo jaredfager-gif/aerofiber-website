@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>aero — Build a Career Worth Talking About</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --black: #1A1A1A;
+      --teal: #3BBFBF;
+      --teal-dark: #2ea8a8;
+      --teal-light: #e8f9f9;
+      --teal-mid: rgba(59,191,191,0.12);
+      --white: #ffffff;
+      --gray: #f7f7f7;
+      --gray-mid: #e5e5e5;
+      --text-muted: #888;
+      --text-body: #555;
+    }
+
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Poppins', sans-serif;
+      color: var(--black);
+      background: var(--white);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ─── NAV ─── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 6%; height: 70px;
+      background: rgba(255,255,255,0.96);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--gray-mid);
+    }
+    .nav-links { display: flex; align-items: center; gap: 32px; }
+    .nav-links a {
+      font-size: 0.85rem; font-weight: 500; color: #555;
+      text-decoration: none; transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--teal); }
+    .nav-logo img { height: 52px; display: block; }
+
+    /* ─── BUTTONS ─── */
+    .btn {
+      display: inline-block; padding: 11px 26px; border-radius: 100px;
+      font-family: 'Poppins', sans-serif; font-size: 0.875rem; font-weight: 600;
+      cursor: pointer; text-decoration: none; transition: all 0.2s ease; border: 2px solid transparent;
+    }
+    .btn-teal { background: var(--teal); color: var(--white); border-color: var(--teal); }
+    .btn-teal:hover { background: var(--teal-dark); border-color: var(--teal-dark); transform: translateY(-1px); box-shadow: 0 6px 20px rgba(59,191,191,0.35); }
+    .btn-outline { background: transparent; color: var(--black); border-color: var(--black); }
+    .btn-outline:hover { background: var(--black); color: var(--white); transform: translateY(-1px); }
+    .btn-teal-outline { background: transparent; color: var(--teal); border-color: var(--teal); }
+    .btn-teal-outline:hover { background: var(--teal); color: var(--white); }
+    .btn-white { background: var(--white); color: var(--black); border-color: var(--white); }
+    .btn-white:hover { background: var(--gray); transform: translateY(-1px); }
+
+    /* ─── HERO ─── */
+    .hero {
+      min-height: 100vh; display: flex; align-items: center;
+      padding: 120px 6% 80px; position: relative; overflow: hidden;
+      background: var(--white);
+    }
+    .hero-bg-ring {
+      position: absolute; right: -80px; top: 50%; transform: translateY(-50%);
+      width: 640px; height: 640px; border-radius: 50%;
+      border: 72px solid var(--teal-light); pointer-events: none;
+    }
+    .hero-bg-ring-2 {
+      position: absolute; right: 100px; top: 50%; transform: translateY(-50%);
+      width: 320px; height: 320px; border-radius: 50%;
+      border: 2px solid var(--teal); opacity: 0.18; pointer-events: none;
+    }
+    .hero-content { max-width: 680px; position: relative; z-index: 1; }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 10px;
+      font-size: 0.75rem; font-weight: 700; letter-spacing: 0.14em;
+      text-transform: uppercase; color: var(--teal); margin-bottom: 24px;
+    }
+    .eyebrow::before { content: ''; display: block; width: 28px; height: 2px; background: var(--teal); }
+    .hero h1 {
+      font-size: clamp(2.8rem, 5.5vw, 4.4rem); font-weight: 900;
+      line-height: 1.05; letter-spacing: -0.03em; color: var(--black); margin-bottom: 24px;
+    }
+    .hero h1 em { font-style: normal; color: var(--teal); }
+    .hero p {
+      font-size: 1.1rem; font-weight: 400; line-height: 1.75;
+      color: var(--text-body); margin-bottom: 40px; max-width: 540px;
+    }
+    .hero-ctas { display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 56px; }
+
+    /* ─── STAT BAR ─── */
+    .stat-bar {
+      display: flex; gap: 40px; flex-wrap: wrap;
+      border-top: 1px solid var(--gray-mid); padding-top: 32px;
+    }
+    .stat-item { display: flex; flex-direction: column; gap: 4px; }
+    .stat-num {
+      font-size: 1.8rem; font-weight: 800; color: var(--black);
+      line-height: 1; letter-spacing: -0.02em;
+    }
+    .stat-num span { color: var(--teal); }
+    .stat-label { font-size: 0.75rem; font-weight: 500; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.08em; }
+
+    /* ─── SHARED SECTION ─── */
+    section { padding: 100px 6%; }
+    .section-label {
+      font-size: 0.72rem; font-weight: 700; letter-spacing: 0.16em;
+      text-transform: uppercase; color: var(--teal); margin-bottom: 12px;
+    }
+    .section-title {
+      font-size: clamp(1.8rem, 3vw, 2.6rem); font-weight: 800;
+      line-height: 1.15; color: var(--black); margin-bottom: 16px; letter-spacing: -0.02em;
+    }
+    .section-sub {
+      font-size: 1rem; color: #666; line-height: 1.75;
+      max-width: 520px; margin-bottom: 56px;
+    }
+
+    /* ─── EARNINGS ─── */
+    .earnings { background: var(--black); color: var(--white); }
+    .earnings .section-label { color: var(--teal); }
+    .earnings .section-title { color: var(--white); }
+    .earnings .section-sub { color: #aaa; }
+
+    .earnings-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 2px;
+      background: #2a2a2a; border-radius: 16px; overflow: hidden; margin-bottom: 32px;
+    }
+    .earn-card {
+      background: #222; padding: 40px 32px;
+      display: flex; flex-direction: column; gap: 12px;
+      transition: background 0.2s;
+    }
+    .earn-card:hover { background: #282828; }
+    .earn-role {
+      font-size: 0.72rem; font-weight: 700; letter-spacing: 0.12em;
+      text-transform: uppercase; color: var(--teal);
+    }
+    .earn-title { font-size: 1.1rem; font-weight: 700; color: var(--white); }
+    .earn-range {
+      font-size: 2rem; font-weight: 900; color: var(--white);
+      letter-spacing: -0.02em; line-height: 1;
+    }
+    .earn-range span { color: var(--teal); }
+    .earn-note { font-size: 0.8rem; color: #777; line-height: 1.6; margin-top: 4px; }
+
+    .earnings-disclaimer {
+      font-size: 0.78rem; color: #666; line-height: 1.6;
+      border-top: 1px solid #333; padding-top: 20px;
+    }
+
+    /* ─── DIFFERENCE ─── */
+    .difference { background: var(--gray); }
+    .diff-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; }
+    .diff-card {
+      background: var(--white); border-radius: 16px; padding: 40px 36px;
+      border: 1px solid var(--gray-mid); transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .diff-card:hover { transform: translateY(-4px); box-shadow: 0 16px 48px rgba(0,0,0,0.08); }
+    .diff-icon {
+      width: 50px; height: 50px; border-radius: 50%; border: 2.5px solid var(--teal);
+      display: flex; align-items: center; justify-content: center; margin-bottom: 24px;
+      background: var(--teal-light);
+    }
+    .diff-icon svg { width: 22px; height: 22px; stroke: var(--teal); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .diff-card h3 { font-size: 1.1rem; font-weight: 700; margin-bottom: 12px; }
+    .diff-card p { font-size: 0.9rem; color: #666; line-height: 1.75; }
+
+    /* ─── ROLES ─── */
+    .roles-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; }
+    .role-card {
+      border: 2px solid var(--gray-mid); border-radius: 16px; padding: 40px 36px;
+      display: flex; flex-direction: column; position: relative; overflow: hidden;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+    .role-card:hover { border-color: var(--teal); transform: translateY(-4px); }
+    .role-card.featured { border-color: var(--teal); }
+    .role-card.featured::before {
+      content: 'Most Popular'; position: absolute; top: 0; right: 0;
+      background: var(--teal); color: white; font-size: 0.68rem; font-weight: 700;
+      letter-spacing: 0.08em; text-transform: uppercase; padding: 6px 14px;
+      border-bottom-left-radius: 10px;
+    }
+    .role-tag {
+      display: inline-block; font-size: 0.68rem; font-weight: 700;
+      letter-spacing: 0.1em; text-transform: uppercase; color: var(--teal);
+      background: var(--teal-light); padding: 4px 12px; border-radius: 100px;
+      margin-bottom: 20px; align-self: flex-start;
+    }
+    .role-card h3 { font-size: 1.2rem; font-weight: 700; margin-bottom: 10px; }
+    .role-card .role-earn { font-size: 1rem; font-weight: 700; color: var(--teal); margin-bottom: 14px; }
+    .role-card p { font-size: 0.88rem; color: #666; line-height: 1.75; flex: 1; margin-bottom: 28px; }
+
+    /* ─── HOW IT WORKS ─── */
+    .how { background: var(--gray); }
+    .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0; position: relative; }
+    .steps::before {
+      content: ''; position: absolute; top: 27px; left: 10%; right: 10%;
+      height: 2px; background: linear-gradient(90deg, transparent, var(--teal), var(--teal), transparent);
+      opacity: 0.25; z-index: 0;
+    }
+    .step { display: flex; flex-direction: column; align-items: center; text-align: center; padding: 0 16px; position: relative; z-index: 1; }
+    .step-num {
+      width: 54px; height: 54px; border-radius: 50%; background: var(--white);
+      border: 2.5px solid var(--teal); display: flex; align-items: center; justify-content: center;
+      font-size: 1rem; font-weight: 800; color: var(--teal); margin-bottom: 20px;
+    }
+    .step h4 { font-size: 0.92rem; font-weight: 700; color: var(--black); margin-bottom: 8px; }
+    .step p { font-size: 0.8rem; color: var(--text-muted); line-height: 1.65; }
+
+    /* ─── FAQ ─── */
+    .faq-list { max-width: 760px; display: flex; flex-direction: column; gap: 2px; }
+    .faq-item {
+      border: 1px solid var(--gray-mid); border-radius: 12px; overflow: hidden;
+      transition: border-color 0.2s;
+    }
+    .faq-item.open { border-color: var(--teal); }
+    .faq-question {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 22px 28px; cursor: pointer; user-select: none;
+      font-size: 0.95rem; font-weight: 600; color: var(--black);
+      background: var(--white); transition: background 0.15s;
+      gap: 16px;
+    }
+    .faq-question:hover { background: var(--gray); }
+    .faq-item.open .faq-question { background: var(--teal-light); color: var(--teal); }
+    .faq-icon {
+      width: 22px; height: 22px; min-width: 22px; border-radius: 50%;
+      border: 2px solid currentColor; display: flex; align-items: center; justify-content: center;
+      font-size: 0.85rem; font-weight: 700; transition: transform 0.25s;
+    }
+    .faq-item.open .faq-icon { transform: rotate(45deg); }
+    .faq-answer {
+      max-height: 0; overflow: hidden; transition: max-height 0.35s ease, padding 0.2s;
+      padding: 0 28px; font-size: 0.88rem; color: #666; line-height: 1.8;
+    }
+    .faq-item.open .faq-answer { max-height: 300px; padding: 0 28px 22px; }
+
+    /* ─── APPLY ─── */
+    .apply-section { background: var(--black); color: var(--white); }
+    .apply-section .section-label { color: var(--teal); }
+    .apply-section .section-title { color: var(--white); }
+    .apply-section .section-sub { color: #999; }
+    .apply-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 72px; align-items: start; }
+    @media (max-width: 768px) { .apply-grid { grid-template-columns: 1fr; gap: 48px; } }
+
+    .apply-perks h3 { font-size: 1rem; font-weight: 600; color: var(--white); margin-bottom: 28px; }
+    .perk { display: flex; align-items: flex-start; gap: 14px; margin-bottom: 20px; }
+    .perk-dot { width: 8px; height: 8px; min-width: 8px; border-radius: 50%; background: var(--teal); margin-top: 7px; }
+    .perk p { font-size: 0.88rem; color: #999; line-height: 1.7; }
+    .perk p strong { color: var(--white); }
+
+    form { display: flex; flex-direction: column; gap: 14px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    @media (max-width: 500px) { .form-row { grid-template-columns: 1fr; } }
+
+    input, select, textarea {
+      width: 100%; padding: 14px 18px;
+      background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 10px; color: var(--white); font-family: 'Poppins', sans-serif;
+      font-size: 0.88rem; transition: border-color 0.2s; outline: none; appearance: none;
+    }
+    input::placeholder, textarea::placeholder { color: #555; }
+    input:focus, select:focus, textarea:focus { border-color: var(--teal); background: rgba(59,191,191,0.05); }
+    select option { background: #222; color: var(--white); }
+    textarea { resize: vertical; min-height: 90px; }
+
+    .btn-submit {
+      background: var(--teal); color: var(--white); border: none;
+      padding: 15px 32px; border-radius: 100px; font-family: 'Poppins', sans-serif;
+      font-size: 0.95rem; font-weight: 600; cursor: pointer;
+      transition: background 0.2s, transform 0.2s, box-shadow 0.2s;
+      align-self: flex-start; margin-top: 4px;
+    }
+    .btn-submit:hover { background: var(--teal-dark); transform: translateY(-1px); box-shadow: 0 8px 24px rgba(59,191,191,0.3); }
+
+    /* ─── FOOTER ─── */
+    footer {
+      padding: 36px 6%; border-top: 1px solid var(--gray-mid);
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px;
+    }
+    footer img { height: 26px; }
+    .footer-right { font-size: 0.78rem; color: var(--text-muted); }
+
+    /* ─── ANIMATIONS ─── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .eyebrow    { animation: fadeUp 0.5s 0.05s ease both; }
+    .hero h1    { animation: fadeUp 0.5s 0.15s ease both; }
+    .hero p     { animation: fadeUp 0.5s 0.25s ease both; }
+    .hero-ctas  { animation: fadeUp 0.5s 0.35s ease both; }
+    .stat-bar   { animation: fadeUp 0.5s 0.45s ease both; }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 900px) {
+      .nav-links { display: none; }
+    }
+    @media (max-width: 768px) {
+      .hero { padding-top: 100px; }
+      .hero-bg-ring, .hero-bg-ring-2 { display: none; }
+      section { padding: 72px 5%; }
+      .steps::before { display: none; }
+      .step { padding-bottom: 36px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo"><img src="../aerofiber-logo.jpg" alt="aero" /></a>
+  <div class="nav-links">
+    <a href="#difference">Why aero</a>
+    <a href="#roles">Roles</a>
+    <a href="#earnings">Earnings</a>
+    <a href="#faq">FAQ</a>
+  </div>
+  <a href="#apply" class="btn btn-teal">Apply Now</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg-ring"></div>
+  <div class="hero-bg-ring-2"></div>
+  <div class="hero-content">
+    <div class="eyebrow">Nationwide Opportunity · Fiber Internet Sales</div>
+    <h1>Built for people<br>who do the <em>work.</em></h1>
+    <p>aero trains door-to-door fiber sales professionals from the ground up. By the time you knock your first door, you'll be one of the best-prepared reps in the country — and the results follow.</p>
+    <div class="hero-ctas">
+      <a href="#apply" class="btn btn-teal">Apply Now</a>
+      <a href="#difference" class="btn btn-outline">Learn More</a>
+    </div>
+    <div class="stat-bar">
+      <div class="stat-item">
+        <div class="stat-num"><span>$80k</span>+</div>
+        <div class="stat-label">Avg. rep earnings, year 1</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">100<span>%</span></div>
+        <div class="stat-label">Training before first door</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">50<span>+</span></div>
+        <div class="stat-label">Target markets nationwide</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EARNINGS -->
+<section class="earnings" id="earnings">
+  <div class="section-label">Compensation</div>
+  <h2 class="section-title">Real earning potential.</h2>
+  <p class="section-sub">D2D fiber sales is one of the highest-paying entry-level careers available. Here's what our roles typically earn.</p>
+
+  <div class="earnings-grid">
+    <div class="earn-card">
+      <div class="earn-role">Entry Level</div>
+      <div class="earn-title">Sales Representative</div>
+      <div class="earn-range"><span>$60k</span> – $120k</div>
+      <div class="earn-note">Commission-based. Top first-year reps consistently exceed $100k. Your effort sets the ceiling.</div>
+    </div>
+    <div class="earn-card">
+      <div class="earn-role">Leadership</div>
+      <div class="earn-title">Team Manager</div>
+      <div class="earn-range"><span>$100k</span> – $180k</div>
+      <div class="earn-note">Override earnings from your team plus personal production. Scales with the team you build.</div>
+    </div>
+    <div class="earn-card">
+      <div class="earn-role">Senior Leadership</div>
+      <div class="earn-title">Regional Sales Manager</div>
+      <div class="earn-range"><span>$150k</span> – $300k+</div>
+      <div class="earn-note">Regional overrides, bonuses, and performance incentives. Unlimited upside for proven leaders.</div>
+    </div>
+  </div>
+  <p class="earnings-disclaimer">Earnings figures represent typical ranges based on performance. Commission-based roles have no cap — strong performers frequently exceed these ranges. Results depend on effort, consistency, and adherence to aero's training and field protocols.</p>
+</section>
+
+<!-- THE AERO DIFFERENCE -->
+<section class="difference" id="difference">
+  <div class="section-label">Why aero</div>
+  <h2 class="section-title">We do things differently.</h2>
+  <p class="section-sub">Most D2D companies hand you a script and push you out the door. We don't. We build professionals first.</p>
+
+  <div class="diff-grid">
+    <div class="diff-card">
+      <div class="diff-icon">
+        <svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+      </div>
+      <h3>Training First</h3>
+      <p>No one knocks a door until they're fully certified and proficient. Our training is structured, comprehensive, and taken seriously. You'll be ready — really ready — before you ever meet a customer.</p>
+    </div>
+    <div class="diff-card">
+      <div class="diff-icon">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M8 12l3 3 5-5"/></svg>
+      </div>
+      <h3>Culture That Cares</h3>
+      <p>We attract people who sacrifice, stay focused, have fun, and do their best every day. This isn't a revolving door — it's a team that holds each other to a standard worth being proud of.</p>
+    </div>
+    <div class="diff-card">
+      <div class="diff-icon">
+        <svg viewBox="0 0 24 24"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+      </div>
+      <h3>Real Opportunity</h3>
+      <p>The best reps become managers. The best managers build regions. We're building a nationwide company and the people who start early grow with it. This is a career path, not just a job.</p>
+    </div>
+  </div>
+</section>
+
+<!-- OPEN ROLES -->
+<section id="roles">
+  <div class="section-label">Open Positions</div>
+  <h2 class="section-title">Find your role.</h2>
+  <p class="section-sub">Whether you're just getting started or ready to lead, there's a place for you at aero.</p>
+
+  <div class="roles-grid">
+    <div class="role-card">
+      <span class="role-tag">Entry Level</span>
+      <h3>Sales Representative</h3>
+      <div class="role-earn">$60,000 – $120,000+</div>
+      <p>Start here. Full training provided — you will not be pushed into the field unprepared. Commission-based with strong earning potential and a defined path to move up.</p>
+      <a href="#apply" class="btn btn-teal-outline">Apply</a>
+    </div>
+    <div class="role-card featured">
+      <span class="role-tag">Leadership</span>
+      <h3>Team Manager</h3>
+      <div class="role-earn">$100,000 – $180,000+</div>
+      <p>Lead a team of 10–15 reps. For proven performers who are ready to build something, develop people, and take ownership of results. You'll learn the job before you lead it.</p>
+      <a href="#apply" class="btn btn-teal">Apply</a>
+    </div>
+    <div class="role-card">
+      <span class="role-tag">Senior Leadership</span>
+      <h3>Regional Sales Manager</h3>
+      <div class="role-earn">$150,000 – $300,000+</div>
+      <p>Build and own an entire region. RSMs hire managers, develop teams, and run operations across a geographic area. For elite leaders with vision, drive, and the discipline to execute.</p>
+      <a href="#apply" class="btn btn-teal-outline">Apply</a>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="how" id="how">
+  <div class="section-label">The Process</div>
+  <h2 class="section-title">What joining aero looks like.</h2>
+  <p class="section-sub">Every rep follows the same path. No shortcuts, no exceptions — that's what makes it work.</p>
+
+  <div class="steps">
+    <div class="step">
+      <div class="step-num">1</div>
+      <h4>Apply &amp; Interview</h4>
+      <p>Submit your application. We look for attitude, work ethic, and coachability above all else.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">2</div>
+      <h4>Training &amp; Certification</h4>
+      <p>Go through our full training program — scripts, objections, field protocols, all of it.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">3</div>
+      <h4>Hit the Field Ready</h4>
+      <p>By your first door you'll be one of the most prepared reps in the industry.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">4</div>
+      <h4>Grow Your Career</h4>
+      <p>Perform, get recognized, and move up. The path to manager and beyond is real and earned.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+  <div class="section-label">FAQ</div>
+  <h2 class="section-title">Common questions.</h2>
+  <p class="section-sub">Straight answers to what most people want to know before applying.</p>
+
+  <div class="faq-list">
+    <div class="faq-item">
+      <div class="faq-question" onclick="toggleFaq(this)">
+        Do I need sales experience to apply?
+        <div class="faq-icon">+</div>
+      </div>
+      <div class="faq-answer">No prior sales experience is required for the Sales Representative role. We provide full training from the ground up. What we care about most is your attitude, coachability, and willingness to work hard. Experience is a bonus — not a requirement.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-question" onclick="toggleFaq(this)">
+        How does the pay work?
+        <div class="faq-icon">+</div>
+      </div>
+      <div class="faq-answer">Sales reps are commission-based — you earn based on what you sell. There is no cap on your earnings. The more you sell, the more you make. Managers earn override income from their team's production in addition to personal sales. We'll walk you through the full compensation structure during the interview process.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-question" onclick="toggleFaq(this)">
+        How long is training before I can start selling?
+        <div class="faq-icon">+</div>
+      </div>
+      <div class="faq-answer">Training length depends on your pace and the role, but no rep goes into the field until they are fully certified and proficient. This is one of our core commitments. We'd rather take the time to train you right than send you out underprepared — it's better for you and better for the customer.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-question" onclick="toggleFaq(this)">
+        Where will I be working?
+        <div class="faq-icon">+</div>
+      </div>
+      <div class="faq-answer">aero is a nationwide company. We research and identify the best markets across the country and deploy teams there. You may be assigned to or choose from available markets. Location details are discussed during the hiring process based on your availability and the markets we're actively building in.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-question" onclick="toggleFaq(this)">
+        What product am I selling?
+        <div class="faq-icon">+</div>
+      </div>
+      <div class="faq-answer">aero reps sell fiber internet services to homeowners door-to-door. Fiber internet is one of the easiest products to sell D2D — it's a utility customers actively want, the value proposition is clear, and it's not a hard sell when done professionally.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-question" onclick="toggleFaq(this)">
+        Is this a full-time position?
+        <div class="faq-icon">+</div>
+      </div>
+      <div class="faq-answer">Yes. aero is built around full-time, committed professionals. This is not a side hustle or a summer gig. We invest heavily in your training and expect full commitment in return. That investment is what makes it possible to earn at the levels we do.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-question" onclick="toggleFaq(this)">
+        How do I move up from rep to manager?
+        <div class="faq-icon">+</div>
+      </div>
+      <div class="faq-answer">Performance and attitude. There's no politics involved — the reps who execute consistently, follow the process, and demonstrate leadership qualities are the ones who move up. We are actively building teams and looking for managers. If you do the job well, that conversation happens naturally.</div>
+    </div>
+  </div>
+</section>
+
+<!-- APPLY -->
+<section class="apply-section" id="apply">
+  <div class="section-label">Join the Team</div>
+  <h2 class="section-title">Ready to do something real?</h2>
+  <p class="section-sub">Fill out the form below and someone from our team will reach out within 48 hours.</p>
+
+  <div class="apply-grid">
+    <div class="apply-perks">
+      <h3>What you can expect from us:</h3>
+      <div class="perk"><div class="perk-dot"></div><p><strong>World-class training</strong> before you ever knock a door</p></div>
+      <div class="perk"><div class="perk-dot"></div><p><strong>A culture that pushes you</strong> to be your best every day</p></div>
+      <div class="perk"><div class="perk-dot"></div><p><strong>Clear advancement</strong> from rep to manager to regional leader</p></div>
+      <div class="perk"><div class="perk-dot"></div><p><strong>Nationwide deployment</strong> to the best markets in the country</p></div>
+      <div class="perk"><div class="perk-dot"></div><p><strong>Uncapped income</strong> — your effort sets your ceiling</p></div>
+      <div class="perk"><div class="perk-dot"></div><p><strong>Leadership that invests</strong> in your growth, not just your output</p></div>
+    </div>
+
+    <form id="applyForm" onsubmit="handleSubmit(event)">
+      <div class="form-row">
+        <input type="text" name="first_name" placeholder="First Name" required />
+        <input type="text" name="last_name" placeholder="Last Name" required />
+      </div>
+      <input type="email" name="email" placeholder="Email Address" required />
+      <input type="tel" name="phone" placeholder="Phone Number" required />
+      <select name="role" required>
+        <option value="" disabled selected>I'm interested in...</option>
+        <option value="rep">Sales Representative</option>
+        <option value="manager">Team Manager</option>
+        <option value="rsm">Regional Sales Manager</option>
+      </select>
+      <textarea name="message" placeholder="Anything you'd like us to know? (optional)"></textarea>
+      <button type="submit" class="btn-submit">Submit Application →</button>
+    </form>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <img src="../aerofiber-logo.jpg" alt="aero" />
+  <div class="footer-right">© 2025 knockaero.com — All rights reserved.</div>
+</footer>
+
+<script>
+  function toggleFaq(el) {
+    const item = el.parentElement;
+    const isOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item.open').forEach(i => i.classList.remove('open'));
+    if (!isOpen) item.classList.add('open');
+  }
+
+  function handleSubmit(e) {
+    e.preventDefault();
+    const btn = e.target.querySelector('.btn-submit');
+    btn.textContent = '✓ Application Received — We\'ll be in touch soon.';
+    btn.style.background = '#2ea8a8';
+    btn.disabled = true;
+    e.target.reset();
+  }
+</script>
+
+</body>
+</html>
